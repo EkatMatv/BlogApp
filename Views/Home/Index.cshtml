@@ -1,0 +1,33 @@
+﻿@model List<BlogApp.Models.BlogPost>
+
+@{
+    ViewData["Title"] = "Главная - Мой Блог";
+}
+
+<h1>Мой Блог</h1>
+
+@if (Model?.Any() == true)
+{
+    foreach (var post in Model)
+    {
+                <div style="border: 1px solid #ccc; padding: 15px; margin: 10px 0;">
+                    <h2>@post.Title</h2>
+                    <p><strong>Автор:</strong> @post.Author</p>
+                    <p><strong>Дата:</strong> @post.CreatedAt.ToString("dd.MM.yyyy")</p>
+                    <p>
+                @{
+                    var content = post.Content ?? "";
+                    var preview = content.Length > 100
+                        ? content.Substring(0, 100) + "..."
+                        : content;
+                }
+                @preview
+                    </p>
+                    <a href="/Home/Post/@post.Id">Читать далее</a>
+                </div>
+    }
+}
+else
+{
+        <p>Пока нет постов в блоге.</p>
+}

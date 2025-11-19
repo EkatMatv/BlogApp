@@ -1,0 +1,22 @@
+﻿@model BlogApp.Models.BlogPost
+
+@{
+    ViewData["Title"] = Model?.Title ?? "Пост не найден";
+}
+
+@if (Model != null)
+{
+        <h1>@Model.Title</h1>
+        <p><strong>Автор:</strong> @Model.Author</p>
+        <p><strong>Дата:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+        <div style="margin-top: 20px;">
+        @Html.Raw((Model.Content ?? "").Replace("\n", "<br>"))
+        </div>
+        <a href="/">Назад к списку постов</a>
+}
+else
+{
+        <h1>Пост не найден</h1>
+        <p>Запрошенный пост не существует или был удален.</p>
+        <a href="/">Вернуться на главную</a>
+}

@@ -1,0 +1,55 @@
+﻿@model BlogApp.Models.BlogPost
+
+@{
+    ViewData["Title"] = "Создать новый пост";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>Создать новый пост</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" action="/Admin/Create">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label for="Title" class="form-label">Заголовок *</label>
+                        <input type="text" class="form-control" id="Title" name="Title" 
+                               required maxlength="200" placeholder="Введите заголовок поста">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Author" class="form-label">Автор *</label>
+                        <input type="text" class="form-control" id="Author" name="Author" 
+                               required maxlength="100" placeholder="Ваше имя">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Category" class="form-label">Категория</label>
+                        <input type="text" class="form-control" id="Category" name="Category" 
+                               maxlength="50" placeholder="Программирование, Дизайн, etc.">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Content" class="form-label">Содержание *</label>
+                        <textarea class="form-control" id="Content" name="Content" rows="15" 
+                                  required placeholder="Напишите ваш пост здесь..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="Tags" class="form-label">Теги</label>
+                        <input type="text" class="form-control" id="Tags" name="Tags" 
+                               maxlength="200" placeholder="тег1,тег2,тег3">
+                        <small class="form-text text-muted">Разделяйте теги запятыми</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Опубликовать</button>
+                    <a href="/" class="btn btn-outline-secondary">Отмена</a>
+                    <small class="form-text text-muted d-block mt-2">* - обязательные поля</small>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
