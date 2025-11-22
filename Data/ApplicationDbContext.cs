@@ -11,10 +11,31 @@ namespace BlogApp.Data
             : base(options)
         {
         }
+        public DbSet<AppUser> AppUsers { get; set; }
         public DbSet<BlogPost> BlogPosts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<AppUser>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Username).IsRequired().HasMaxLength(50);
+                entity.Property(e => e.Password).IsRequired().HasMaxLength(100);
+                entity.Property(e => e.DisplayName).IsRequired().HasMaxLength(50);
+
+                // Добавляем тестового пользователя
+                entity.HasData(
+                    new AppUser
+                    {
+                        Id = 1,
+                        Username = "admin",
+                        Password = "admin123", // В реальном приложении - хеш!
+                        DisplayName = "Администратор",
+                        CreatedAt = DateTime.UtcNow
+                    }
+                );
+            });
+
             modelBuilder.Entity<BlogPost>(entity =>
             {
                 entity.HasKey(e => e.Id);
@@ -32,40 +53,20 @@ namespace BlogApp.Data
                     .HasMaxLength(50);
                 entity.Property(e => e.Tags)
                     .HasMaxLength(200);
-
+                entity.HasOne<AppUser>()
+                    .WithMany()
+                    .HasForeignKey(p => p.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
                 // Добавляем начальные данные
                 entity.HasData(
                     new BlogPost
                     {
                         Id = 1,
                         Title = "Добро пожаловать в мой блог!",
-                        Content = "Это мой первый пост в этом блоге. Здесь я буду делиться своими мыслями, идеями и опытом...",
+                        Content = "Это мой первый пост в этом блоге...",
                         Author = "Администратор",
-                        Category = "Новости",
-                        Tags = "блог,приветствие",
+                        UserId = 1, // Связываем с пользователем
                         CreatedAt = DateTime.UtcNow.AddDays(-5),
-                        IsPublished = true
-                    },
-                    new BlogPost
-                    {
-                        Id = 2,
-                        Title = "Основы ASP.NET Core",
-                        Content = "ASP.NET Core - это кроссплатформенный фреймворк для построения современных веб-приложений...",
-                        Author = "Администратор",
-                        Category = "Программирование",
-                        Tags = "aspnet,programming,csharp",
-                        CreatedAt = DateTime.UtcNow.AddDays(-3),
-                        IsPublished = true
-                    },
-                    new BlogPost
-                    {
-                        Id = 3,
-                        Title = "Entity Framework Core для начинающих",
-                        Content = "Entity Framework Core - это ORM от Microsoft, который упрощает работу с базами данных...",
-                        Author = "Администратор",
-                        Category = "Базы данных",
-                        Tags = "entity-framework,database,orm",
-                        CreatedAt = DateTime.UtcNow.AddDays(-1),
                         IsPublished = true
                     }
                 );

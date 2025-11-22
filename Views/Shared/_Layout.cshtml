@@ -33,9 +33,29 @@
                     </h1>
                     <p class="lead mb-0">Делимся мыслями и идеями</p>
                 </div>
-                <div class="col-md-4 text-end">
-                    <a href="/Admin/Create" class="btn btn-outline-light">Написать пост</a>
-                </div>
+                <div class="col-md-4 text-end" style="margin-bottom: 40px;">
+                    @if (User.Identity.IsAuthenticated)
+                    {            
+                        <div class="mb-2">
+                            <span>Привет, @User.FindFirst("DisplayName")?.Value!</span>
+                        </div>
+
+                        <div class="d-inline-flex align-items-center gap-2">
+                            <a href="/Home/Create" class="btn btn-outline-light btn-sm">Написать пост</a>
+                                <a href="/Dashboard" class="btn btn-outline-light btn-sm">Мои посты</a>
+                            <form method="post" action="/Account/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Выйти</button>
+                            </form>
+                        </div>
+                        }
+                        else
+                        {                       
+                        <div class="d-inline-flex align-items-center gap-2">
+                            <a href="/Account/Login" class="btn btn-outline-light btn-sm">Войти</a>
+                            <a href="/Account/Register" class="btn btn-outline-light btn-sm">Регистрация</a>
+                        </div>
+                        }
+                </div>                
             </div>
         </div>
     </header>
@@ -71,7 +91,7 @@
 
     <footer class="bg-dark text-white mt-5 py-4">
         <div class="container text-center">
-            <p>&copy; 2024 Мой Блог. Все права защищены.</p>
+            <p>&copy; 2025 Мой Блог. Все права защищены.</p>
         </div>
     </footer>
 

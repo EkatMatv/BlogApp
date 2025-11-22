@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace BlogApp.Views.Admin
+namespace BlogApp.Views.Account
 {
-    public class CreateModel : PageModel
+    public class IndexModel : PageModel
     {
         public void OnGet()
         {

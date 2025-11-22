@@ -1,0 +1,38 @@
+﻿@model BlogApp.Models.BlogPost
+
+@{
+    ViewData["Title"] = "Редактировать пост";
+}
+
+<h2>Редактировать пост</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="Title" class="form-label">Заголовок</label>
+        <input asp-for="Title" class="form-control" required />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Content" class="form-label">Содержание</label>
+        <textarea asp-for="Content" class="form-control" rows="10" required></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Category" class="form-label">Категория</label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Tags" class="form-label">Теги</label>
+        <input asp-for="Tags" class="form-control" placeholder="тег1,тег2,тег3" />
+        <span asp-validation-for="Tags" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    <a href="/Dashboard" class="btn btn-secondary">Отмена</a>
+</form>
